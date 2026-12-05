@@ -162,9 +162,7 @@ public class WailaTickHandler {
 
 		OverlayRenderer.theme.setValue(IWailaConfig.get().getOverlay().getTheme());
 		Accessor<?> accessor0 = accessor;
-		WailaClientRegistration.instance().beforeTooltipCollectCallback.call(callback -> {
-			callback.beforeCollecting(OverlayRenderer.theme, accessor0);
-		});
+		WailaClientRegistration.instance().beforeTooltipCollectCallback.call(callback -> callback.beforeCollecting(OverlayRenderer.theme, accessor0));
 		Theme theme = OverlayRenderer.theme.getValue();
 		Preconditions.checkNotNull(theme, "Theme cannot be null");
 

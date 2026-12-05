@@ -90,15 +90,13 @@ public class WailaConfigScreen extends PreviewOptionsScreen {
 		entry = options.choices("display_blocks", general.getDisplayBlocks(), general::setDisplayBlocks);
 		editBlocklist(entry, "hide-blocks", () -> CorePlugin.createBlockBlocklist().get());
 		options.choices("display_fluids", general.shouldDisplayFluids(), general::setDisplayFluids).parent(entry);
-		options.choices("display_mode", general.getDisplayMode(), general::setDisplayMode, builder -> {
-			builder.withTooltip(mode -> {
-				String key = "display_mode_" + mode.name().toLowerCase(Locale.ENGLISH) + "_desc";
-				if (mode == IWailaConfig.DisplayMode.LITE && "fabric".equals(CommonProxy.getPlatformIdentifier())) {
-					key += ".fabric";
-				}
-				return OptionsList.Entry.makeTitle(key);
-			});
-		});
+		options.choices("display_mode", general.getDisplayMode(), general::setDisplayMode, builder -> builder.withTooltip(mode -> {
+			String key = "display_mode_" + mode.name().toLowerCase(Locale.ENGLISH) + "_desc";
+			if (mode == IWailaConfig.DisplayMode.LITE && "fabric".equals(CommonProxy.getPlatformIdentifier())) {
+				key += ".fabric";
+			}
+			return OptionsList.Entry.makeTitle(key);
+		}));
 		OptionValue<?> value = options.choices("item_mod_name", general.showItemModNameTooltip(), general::setItemModNameTooltip);
 		if (!ConfigGeneral.itemModNameTooltipDisabledByMods.isEmpty()) {
 			value.setDisabled(true);

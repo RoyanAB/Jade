@@ -16,7 +16,7 @@ public abstract class BoxStyle implements Cloneable {
 	public final int[] padding;
 	public ColorPalette boxProgressColors;
 
-	public BoxStyle(@Nullable float[] boxProgressOffset, ColorPalette boxProgressColors, @Nullable int[] padding) {
+	public BoxStyle(float @Nullable [] boxProgressOffset, ColorPalette boxProgressColors, int @Nullable [] padding) {
 		this.boxProgressOffset = boxProgressOffset;
 		this.boxProgressColors = boxProgressColors;
 		this.padding = padding == null ? DEFAULT_PADDING.clone() : padding;
@@ -34,7 +34,7 @@ public abstract class BoxStyle implements Cloneable {
 		return GradientBorder.TRANSPARENT;
 	}
 
-	public static BoxStyle getSprite(Identifier sprite, @Nullable int[] padding) {
+	public static BoxStyle getSprite(Identifier sprite, int @Nullable [] padding) {
 		return new BoxStyle.SpriteBase(null, ColorPalette.DEFAULT, padding, sprite, null);
 	}
 
@@ -129,7 +129,7 @@ public abstract class BoxStyle implements Cloneable {
 		@Nullable
 		public Boolean roundCorner;
 
-		public GradientBorder(@Nullable float[] boxProgressOffset, ColorPalette boxProgressColors, @Nullable int[] padding, int bgColor, int[] borderColor, float borderWidth, @Nullable Boolean roundCorner) {
+		public GradientBorder(float @Nullable [] boxProgressOffset, ColorPalette boxProgressColors, int @Nullable [] padding, int bgColor, int[] borderColor, float borderWidth, @Nullable Boolean roundCorner) {
 			super(boxProgressOffset, boxProgressColors, padding);
 			this.bgColor = bgColor;
 			this.borderColor = borderColor;
@@ -195,7 +195,7 @@ public abstract class BoxStyle implements Cloneable {
 		@Nullable
 		public Identifier withIconSprite;
 
-		public SpriteBase(@Nullable float[] boxProgressOffset, ColorPalette boxProgressColors, @Nullable int[] padding, Identifier sprite, @Nullable Identifier withIconSprite) {
+		public SpriteBase(float @Nullable [] boxProgressOffset, ColorPalette boxProgressColors, int @Nullable [] padding, Identifier sprite, @Nullable Identifier withIconSprite) {
 			super(boxProgressOffset, boxProgressColors, padding);
 			this.sprite = sprite;
 			this.withIconSprite = withIconSprite;

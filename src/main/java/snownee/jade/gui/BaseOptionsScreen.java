@@ -15,6 +15,8 @@ import snownee.jade.gui.config.value.OptionValue;
 import snownee.jade.gui.config.widget.JadeButton;
 import snownee.jade.gui.config.widget.JadeWidget;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 public abstract class BaseOptionsScreen extends Screen {
@@ -116,7 +118,7 @@ public abstract class BaseOptionsScreen extends Screen {
 	}
 
 	private void renderDescriptionTooltip(OptionsList.Entry entry, String description, int mouseX, int mouseY) {
-		java.util.List<String> lines = java.util.Arrays.asList(description.split("\n"));
+		List<String> lines = Arrays.asList(description.split("\n"));
 		int tooltipWidth = 0;
 		for (String line : lines) {
 			tooltipWidth = Math.max(tooltipWidth, textRenderer.getWidth(line));
@@ -144,7 +146,7 @@ public abstract class BaseOptionsScreen extends Screen {
 		drawTooltipAt(lines, x, y, tooltipWidth, tooltipHeight);
 	}
 
-	private void drawTooltipAt(java.util.List<String> lines, int x, int y, int tooltipWidth, int tooltipHeight) {
+	private void drawTooltipAt(List<String> lines, int x, int y, int tooltipWidth, int tooltipHeight) {
 		GlStateManager.disableRescaleNormal();
 		Lighting.turnOff();
 		GlStateManager.disableLighting();

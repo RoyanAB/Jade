@@ -83,7 +83,7 @@ public final class TrueColorText implements Text {
 
 	private Text wrap(Text node) {
 		if (node instanceof TrueColorText) {
-			//an explicitly coloured child keeps its own colour, as a child style would in 1.20
+			//an explicitly colored child keeps its own color, as a child style would in 1.20
 			return node;
 		}
 		if (node == delegate) {

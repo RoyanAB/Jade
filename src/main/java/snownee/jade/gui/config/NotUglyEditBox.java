@@ -34,7 +34,7 @@ public class NotUglyEditBox extends TextFieldWidget implements JadeWidget {
 	private int displayPos;
 	private boolean visible = true;
 
-	public NotUglyEditBox(TextRenderer textRenderer, int x, int y, int width, int height, @Nullable NotUglyEditBox previous, Text hint) {
+	public NotUglyEditBox(TextRenderer textRenderer, int x, int y, int width, int height, @Nullable NotUglyEditBox previous, @Nullable Text hint) {
 		super(0, textRenderer, x, y, width, height);
 		this.textRenderer = textRenderer;
 		this.width = width;
@@ -63,7 +63,7 @@ public class NotUglyEditBox extends TextFieldWidget implements JadeWidget {
 		}
 	}
 
-	public void setHint(Text hint) {
+	public void setHint(@Nullable Text hint) {
 		this.hint = hint;
 	}
 

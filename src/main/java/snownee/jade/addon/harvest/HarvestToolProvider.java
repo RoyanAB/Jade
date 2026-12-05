@@ -26,6 +26,7 @@ import snownee.jade.api.ui.IElementHelper;
 import snownee.jade.util.ClientProxy;
 import snownee.jade.util.CommonProxy;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -42,13 +43,13 @@ public class HarvestToolProvider implements IBlockComponentProvider {
 
 	static {
 		if (CommonProxy.isPhysicallyClient()) {
-			registerHandler(SimpleToolHandler.create(Identifiers.JADE("pickaxe"), true, java.util.Arrays.asList(
+			registerHandler(SimpleToolHandler.create(Identifiers.JADE("pickaxe"), true, Arrays.asList(
 				Items.WOODEN_PICKAXE, Items.STONE_PICKAXE, Items.IRON_PICKAXE, Items.DIAMOND_PICKAXE)));
-			registerHandler(SimpleToolHandler.create(Identifiers.JADE("axe"), true, java.util.Arrays.asList(
+			registerHandler(SimpleToolHandler.create(Identifiers.JADE("axe"), true, Arrays.asList(
 				Items.WOODEN_AXE, Items.STONE_AXE, Items.IRON_AXE, Items.DIAMOND_AXE)));
-			registerHandler(SimpleToolHandler.create(Identifiers.JADE("shovel"), true, java.util.Arrays.asList(
+			registerHandler(SimpleToolHandler.create(Identifiers.JADE("shovel"), true, Arrays.asList(
 				Items.WOODEN_SHOVEL, Items.STONE_SHOVEL, Items.IRON_SHOVEL, Items.DIAMOND_SHOVEL)));
-			registerHandler(SimpleToolHandler.create(Identifiers.JADE("sword"), false, java.util.Collections.singletonList(Items.WOODEN_SWORD))
+			registerHandler(SimpleToolHandler.create(Identifiers.JADE("sword"), false, Collections.singletonList(Items.WOODEN_SWORD))
 				.addBlock(Blocks.WEB));
 			registerHandler(new ShearsToolHandler());
 		}

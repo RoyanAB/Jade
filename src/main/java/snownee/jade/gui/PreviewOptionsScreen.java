@@ -17,6 +17,7 @@ import snownee.jade.gui.config.widget.CycleButtonWidget;
 import snownee.jade.overlay.OverlayRenderer;
 import snownee.jade.util.ClientProxy;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 public abstract class PreviewOptionsScreen extends BaseOptionsScreen {
@@ -60,7 +61,7 @@ public abstract class PreviewOptionsScreen extends BaseOptionsScreen {
 		super.init();
 		previewButton = null;
 		if (minecraft.world != null) {
-			previewButton = new CycleButtonWidget<>(java.util.Arrays.asList(Boolean.TRUE, Boolean.FALSE), v -> v ? OptionsList.OPTION_ON : OptionsList.OPTION_OFF, Jade.CONFIG.get().getGeneral().previewOverlay, v -> {
+			previewButton = new CycleButtonWidget<>(Arrays.asList(Boolean.TRUE, Boolean.FALSE), v -> v ? OptionsList.OPTION_ON : OptionsList.OPTION_OFF, Jade.CONFIG.get().getGeneral().previewOverlay, v -> {
 				Jade.CONFIG.get().getGeneral().previewOverlay = v;
 				if (saver != null) {
 					saver.run();

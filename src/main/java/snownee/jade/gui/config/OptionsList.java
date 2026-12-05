@@ -550,7 +550,7 @@ public class OptionsList extends ListWidget {
 		return false;
 	}
 
-	public void setDraggingSlider(SliderOptionValue.Slider slider) {
+	public void setDraggingSlider(SliderOptionValue.@Nullable Slider slider) {
 		this.draggingSlider = slider;
 	}
 

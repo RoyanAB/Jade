@@ -37,9 +37,7 @@ public class DumpGenerator {
 		builder.append("\n### ").append(subsection);
 		multimap.asMap().forEach((k, v) -> {
 			builder.append("\n\n#### ").append(k.getName());
-			v.stream().distinct().sorted(Comparator.comparingInt(WailaCommonRegistration.instance().priorities::byValue)).forEach($ -> {
-				builder.append("\n* ").append($.getUid()).append(", ").append(WailaCommonRegistration.instance().priorities.byValue($)).append(", ").append($.getClass().getName());
-			});
+			v.stream().distinct().sorted(Comparator.comparingInt(WailaCommonRegistration.instance().priorities::byValue)).forEach($ -> builder.append("\n* ").append($.getUid()).append(", ").append(WailaCommonRegistration.instance().priorities.byValue($)).append(", ").append($.getClass().getName()));
 		});
 		builder.append("\n\n");
 	}

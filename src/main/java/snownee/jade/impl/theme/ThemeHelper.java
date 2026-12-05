@@ -46,7 +46,7 @@ public class ThemeHelper implements IThemeHelper {
 		if (resourceManager == null) {
 			return;
 		}
-		Set<Identifier> existingKeys = new java.util.HashSet<>(themes.keySet());
+		Set<Identifier> existingKeys = new HashSet<>(themes.keySet());
 		Theme enable = null;
 		WailaConfig.ConfigOverlay config = Jade.CONFIG.get().getOverlay();
 		themes.clear();
@@ -71,7 +71,7 @@ public class ThemeHelper implements IThemeHelper {
 					enable = theme;
 				}
 			} catch (Exception e) {
-				Jade.LOGGER.error("Failed to load theme " + themeId, e);
+				Jade.LOGGER.error("Failed to load theme {}", themeId, e);
 			}
 		}
 		fallback = themes.get(Theme.DEFAULT_THEME_ID);
@@ -125,7 +125,7 @@ public class ThemeHelper implements IThemeHelper {
 				try {
 					modNameStyle = new Style.Serializer().deserialize(t.get("modNameStyle"), Style.class, null);
 				} catch (Exception e) {
-					Jade.LOGGER.warn("Failed to parse modNameStyle of theme " + id, e);
+					Jade.LOGGER.warn("Failed to parse modNameStyle of theme {}", id, e);
 				}
 			}
 			text = new TextSetting(colors, shadow, modNameStyle, itemAmountColor);

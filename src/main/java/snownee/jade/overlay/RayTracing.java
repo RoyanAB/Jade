@@ -106,7 +106,7 @@ public class RayTracing {
 			// extend the trace a bit so the block already under the crosshair cannot disappear due to floating point error
 			traceEnd = eyePosition.add(mc.crosshairTarget.facePos.subtract(eyePosition).scale(1.01));
 		} else {
-			Vec3d lookVector = entity.getRotationVec(partialTicks);
+			Vec3d lookVector = entity.getRotationVector(partialTicks);
 			traceEnd = eyePosition.add(lookVector.x * playerReach, lookVector.y * playerReach, lookVector.z * playerReach);
 		}
 
@@ -115,7 +115,7 @@ public class RayTracing {
 		HitResult entityResult = getEntityHit(world, entity, eyePosition, traceEnd, predicate);
 
 		if (mc.crosshairTarget != null && mc.crosshairTarget.type == HitResult.Type.BLOCK) {
-			Vec3d lookVector = entity.getRotationVec(partialTicks);
+			Vec3d lookVector = entity.getRotationVector(partialTicks);
 			traceEnd = eyePosition.add(lookVector.x * playerReach, lookVector.y * playerReach, lookVector.z * playerReach);
 		}
 

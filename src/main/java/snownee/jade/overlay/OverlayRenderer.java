@@ -195,9 +195,7 @@ public class OverlayRenderer {
 			root.render(0, 0, maxWidth, maxHeight);
 		}
 
-		WailaClientRegistration.instance().afterRenderCallback.call(callback -> {
-			callback.afterRender(root, rect, ObjectDataCenter.get());
-		});
+		WailaClientRegistration.instance().afterRenderCallback.call(callback -> callback.afterRender(root, rect, ObjectDataCenter.get()));
 
 		GlStateManager.popMatrix();
 

@@ -12,10 +12,11 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 import java.util.List;
+import java.util.Set;
 
 public class SimpleToolHandler implements ToolHandler {
 
-	public final java.util.Set<Block> blocks = Sets.newIdentityHashSet();
+	public final Set<Block> blocks = Sets.newIdentityHashSet();
 	protected final List<ItemStack> tools = Lists.newArrayList();
 	private final Identifier uid;
 	private final boolean testIsCorrectTool;

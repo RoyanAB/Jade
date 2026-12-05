@@ -9,10 +9,12 @@ import net.minecraft.world.World;
 import snownee.jade.api.Identifiers;
 import snownee.jade.util.CommonProxy;
 
+import java.util.Collections;
+
 public class ShearsToolHandler extends SimpleToolHandler {
 
 	public ShearsToolHandler() {
-		super(Identifiers.JADE("shears"), false, java.util.Collections.singletonList(new ItemStack(Items.SHEARS)));
+		super(Identifiers.JADE("shears"), false, Collections.singletonList(new ItemStack(Items.SHEARS)));
 		blocks.add(Blocks.VINE);
 		blocks.add(Blocks.TRIPWIRE);
 		blocks.add(Blocks.DEADBUSH);

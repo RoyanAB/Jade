@@ -33,6 +33,7 @@ import snownee.jade.util.CommonProxy;
 import snownee.jade.util.ModIdentification;
 
 import java.text.MessageFormat;
+import java.util.List;
 import java.util.Objects;
 
 public final class JadeClient {
@@ -91,14 +92,14 @@ public final class JadeClient {
 		}
 	}
 
-	public static void onTooltip(java.util.List<String> tooltip, ItemStack stack, TooltipFlag context) {
+	public static void onTooltip(List<String> tooltip, ItemStack stack, TooltipFlag context) {
 		appendModName(tooltip, stack, context);
 		if (Jade.CONFIG.get().getGeneral().isDebug() && stack.hasNbt()) {
 			tooltip.add(stack.getNbt().toString());
 		}
 	}
 
-	private static void appendModName(java.util.List<String> tooltip, ItemStack stack, TooltipFlag context) {
+	private static void appendModName(List<String> tooltip, ItemStack stack, TooltipFlag context) {
 		if (hideModName || !Jade.CONFIG.get().getGeneral().showItemModNameTooltip())
 			return;
 		int i = 1;

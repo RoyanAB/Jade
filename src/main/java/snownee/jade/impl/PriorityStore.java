@@ -38,7 +38,7 @@ public class PriorityStore<K, V> {
 		this.sortingFunction = sortingFunction;
 	}
 
-	public void setConfigFile(String configFile) {
+	public void setConfigFile(@Nullable String configFile) {
 		this.configFile = configFile;
 	}
 
