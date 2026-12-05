@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 
 public class JadeTextField extends TextFieldWidget implements JadeWidget {
 
-	private final int w;
+	private int w;
 	private final int h;
 	private boolean active = true;
 	private boolean visible = true;
@@ -63,6 +63,7 @@ public class JadeTextField extends TextFieldWidget implements JadeWidget {
 
 	@Override
 	public void setWidth(int width) {
+		this.w = width;
 	}
 
 	@Override

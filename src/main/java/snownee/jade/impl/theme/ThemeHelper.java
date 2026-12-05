@@ -56,6 +56,7 @@ public class ThemeHelper implements IThemeHelper {
 			try (Resource resource = resourceManager.getResource(id); InputStream in = resource.asStream()) {
 				json = new JsonParser().parse(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
 			} catch (Exception e) {
+				Jade.LOGGER.warn("Failed to read theme {}", id, e);
 				continue;
 			}
 			Identifier themeId = new Identifier(Jade.MODID, name);
@@ -107,7 +108,7 @@ public class ThemeHelper implements IThemeHelper {
 	}
 
 	private static Theme parse(Identifier id, JsonObject o) {
-		BoxStyle tooltipStyle = BoxStyle.fromJson(o.getAsJsonObject("tooltipStyle"));
+		BoxStyle tooltipStyle = o.has("tooltipStyle") ? BoxStyle.fromJson(o.getAsJsonObject("tooltipStyle")) : BoxStyle.GradientBorder.DEFAULT_NESTED_BOX.clone();
 		BoxStyle nestedBoxStyle = o.has("nestedBoxStyle") ? BoxStyle.fromJson(o.getAsJsonObject("nestedBoxStyle")) : BoxStyle.GradientBorder.DEFAULT_NESTED_BOX.clone();
 		BoxStyle viewGroupStyle = o.has("viewGroupStyle") ? BoxStyle.fromJson(o.getAsJsonObject("viewGroupStyle")) : BoxStyle.GradientBorder.DEFAULT_VIEW_GROUP.clone();
 		TextSetting text = TextSetting.DEFAULT;
@@ -219,7 +220,7 @@ public class ThemeHelper implements IThemeHelper {
 	public Text modName(Object componentOrString) {
 		Text text;
 		if (componentOrString instanceof Text) {
-			text = (Text) componentOrString;
+			text = ((Text) componentOrString).copy();
 		} else {
 			text = new LiteralText(Objects.toString(componentOrString));
 		}

@@ -101,10 +101,10 @@ public abstract class PreviewOptionsScreen extends BaseOptionsScreen {
 				int anchorY = (int) (rect.getY() + rect.getHeight() * config.getAnchorY());
 				GuiElement.fill(anchorX - 2, anchorY - 2, anchorX + 1, anchorY + 1, 0xFFFF0000);
 			}
-			if (config.getOverlayPosX() == 0.5f) {
+			if (Math.abs(config.getOverlayPosX() - 0.5f) < 1e-3f) {
 				GuiElement.fill(width / 2, rect.getY() - 5, width / 2 + 1, rect.getY() + rect.getHeight() + 4, 0xFF0000FF);
 			}
-			if (config.getOverlayPosY() == 0.5f) {
+			if (Math.abs(config.getOverlayPosY() - 0.5f) < 1e-3f) {
 				GuiElement.fill(rect.getX() - 5, height / 2, rect.getX() + rect.getWidth() + 4, height / 2 + 1, 0xFF0000FF);
 			}
 		}

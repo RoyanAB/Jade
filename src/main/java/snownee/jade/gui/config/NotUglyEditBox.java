@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 public class NotUglyEditBox extends TextFieldWidget implements JadeWidget {
 
 	private final TextRenderer textRenderer;
-	private final int width;
+	private int width;
 	private final int height;
 	public int paddingLeft;
 	public int paddingRight;
@@ -123,6 +123,7 @@ public class NotUglyEditBox extends TextFieldWidget implements JadeWidget {
 
 	@Override
 	public void setWidth(int width) {
+		this.width = width;
 	}
 
 	private int innerWidth() {
