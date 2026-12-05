@@ -100,7 +100,7 @@ public interface IWailaClientRegistration extends PlatformWailaClientRegistratio
 	void registerEntityIcon(IEntityComponentProvider provider, Class<? extends Entity> entity);
 
 	/**
-	 * Register an {@link IEntityComponentProvider} instance for appending {@link net.minecraft.network.chat.Component}
+	 * Register an {@link IEntityComponentProvider} instance for appending {@link Text}
 	 * to the tooltip.
 	 *
 	 * @param provider The data provider instance

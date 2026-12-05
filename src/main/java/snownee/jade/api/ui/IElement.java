@@ -2,6 +2,7 @@ package snownee.jade.api.ui;
 
 import net.minecraft.resource.Identifier;
 import net.minecraft.util.math.Vec2f;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -14,6 +15,7 @@ public interface IElement {
 	/**
 	 * Force a size that this element reserve
 	 */
+	@Contract("_ -> this")
 	IElement size(@Nullable Vec2f size);
 
 	/**
@@ -35,6 +37,7 @@ public interface IElement {
 	 */
 	void render(float x, float y, float maxX, float maxY);
 
+	@Contract("_ -> this")
 	IElement align(Align align);
 
 	Align getAlignment();
@@ -42,6 +45,7 @@ public interface IElement {
 	/**
 	 * Reposition this element with an offset
 	 */
+	@Contract("_ -> this")
 	IElement translate(Vec2f translation);
 
 	Vec2f getTranslation();
@@ -50,6 +54,7 @@ public interface IElement {
 	 * Tag this element for identify by other component providers or
 	 * adding transition animation if this element is a progress bar
 	 */
+	@Contract("_ -> this")
 	IElement tag(Identifier tag);
 
 	Identifier getTag();

@@ -64,6 +64,7 @@ public abstract class Element implements IElement {
 	}
 
 	@Override
+	@Nullable
 	public Identifier getTag() {
 		return tag;
 	}

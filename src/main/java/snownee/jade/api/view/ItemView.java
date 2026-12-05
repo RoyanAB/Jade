@@ -2,6 +2,7 @@ package snownee.jade.api.view;
 
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
 import snownee.jade.api.Accessor;
 import snownee.jade.api.ui.IElement;
@@ -35,11 +36,13 @@ public class ItemView {
 		return CommonProxy.storageGroup(storage, accessor);
 	}
 
+	@Contract("_ -> this")
 	public ItemView amountText(String amountText) {
 		this.amountText = amountText;
 		return this;
 	}
 
+	@Contract("_ -> this")
 	public ItemView description(List<IElement> description) {
 		this.description = description;
 		return this;
