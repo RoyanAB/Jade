@@ -192,6 +192,10 @@ public final class CommonProxy implements ModInitializer {
 	}
 
 	public static Identifier getId(Entity entity) {
+		if (entity instanceof PlayerEntity) {
+			return new Identifier("player");
+		}
+
 		Identifier id = Entities.getKey(entity);
 		return id == null ? new Identifier("unknown") : id;
 	}
