@@ -39,7 +39,7 @@ public class ItemCollector<T> {
 		this.iterator = iterator;
 	}
 
-	public List<ViewGroup<ItemStack>> update(Object target, long gameTime) {
+	public List<ViewGroup<ItemStack>> update(Object target, long time) {
 		if (iterator == null) {
 			return null;
 		}
@@ -52,7 +52,7 @@ public class ItemCollector<T> {
 			if (version == currentVersion) {
 				return mergedResult; // content not changed
 			}
-			if (lastTimeFinished + 5 > gameTime) {
+			if (lastTimeFinished + 250 > time) {
 				return mergedResult; // avoid update too frequently
 			}
 			iterator.reset();
@@ -81,7 +81,7 @@ public class ItemCollector<T> {
 		if (iterator.isFinished()) {
 			mergedResult = groups;
 			version = currentVersion;
-			lastTimeFinished = gameTime;
+			lastTimeFinished = time;
 			items.clear();
 		}
 		return groups;

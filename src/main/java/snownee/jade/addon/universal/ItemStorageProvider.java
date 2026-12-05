@@ -222,7 +222,7 @@ public enum ItemStorageProvider implements IBlockComponentProvider, IServerDataP
 		}
 		if (player != null && target instanceof EnderChestBlockEntity) {
 			Inventory inventory = player.getEnderChestInventory();
-			return new ItemCollector<>(new ItemIterator.ContainerItemIterator(0)).update(inventory, accessor.getLevel().getTime());
+			return new ItemCollector<>(new ItemIterator.ContainerItemIterator(0)).update(inventory, System.currentTimeMillis());
 		}
 		ItemCollector<?> itemCollector;
 		try {
@@ -234,7 +234,7 @@ public enum ItemStorageProvider implements IBlockComponentProvider, IServerDataP
 		if (itemCollector == ItemCollector.EMPTY) {
 			return null;
 		}
-		return itemCollector.update(target, accessor.getLevel().getTime());
+		return itemCollector.update(target, System.currentTimeMillis());
 	}
 
 	@Override

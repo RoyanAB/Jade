@@ -161,7 +161,7 @@ public final class CommonProxy implements ModInitializer {
 	@Nullable
 	public static List<ViewGroup<ItemStack>> containerGroup(Inventory container, Accessor<?> accessor) {
 		try {
-			return ItemStorageProvider.INSTANCE.containerCache.get(container, () -> new ItemCollector<>(new ItemIterator.ContainerItemIterator(0))).update(container, accessor.getLevel().getTime());
+			return ItemStorageProvider.INSTANCE.containerCache.get(container, () -> new ItemCollector<>(new ItemIterator.ContainerItemIterator(0))).update(container, System.currentTimeMillis());
 		} catch (ExecutionException e) {
 			return null;
 		}
