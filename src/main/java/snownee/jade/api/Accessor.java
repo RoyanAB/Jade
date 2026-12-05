@@ -40,4 +40,6 @@ public interface Accessor<T extends HitResult> {
 
 	boolean verifyData(NbtCompound data);
 
+	boolean shouldVerifyData();
+
 }

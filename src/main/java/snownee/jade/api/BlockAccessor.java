@@ -57,7 +57,11 @@ public interface BlockAccessor extends Accessor<HitResult> {
 
 		Builder from(BlockAccessor accessor);
 
-		Builder requireVerification();
+		default Builder requireVerification() {
+			return requireVerification(true);
+		}
+
+		Builder requireVerification(boolean verify);
 
 		BlockAccessor build();
 	}

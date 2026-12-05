@@ -206,12 +206,13 @@ public class BlockAccessorImpl extends AccessorImpl<HitResult> implements BlockA
 			hit = accessor.getHitResult();
 			blockState = accessor.getBlockState();
 			blockEntity = accessor::getBlockEntity;
+			verify = accessor.shouldVerifyData();
 			return this;
 		}
 
 		@Override
-		public Builder requireVerification() {
-			verify = true;
+		public Builder requireVerification(boolean verify) {
+			this.verify = verify;
 			return this;
 		}
 

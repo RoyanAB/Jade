@@ -70,4 +70,9 @@ public abstract class AccessorImpl<T extends HitResult> implements Accessor<T> {
 	public void requireVerification() {
 		verify = true;
 	}
+
+	@Override
+	public boolean shouldVerifyData() {
+		return verify;
+	}
 }
