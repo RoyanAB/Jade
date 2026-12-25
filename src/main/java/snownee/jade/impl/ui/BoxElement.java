@@ -239,7 +239,9 @@ public class BoxElement extends Element implements IBoxElement {
 		}
 
 		Rect2i expectedRect = rect.expectedRect;
-		expectedRect.set((int) (x - width * rect.scale * overlay.tryFlip(overlay.getAnchorX())), (int) (y - height * rect.scale * overlay.getAnchorY()), (int) (width * rect.scale), (int) (height * rect.scale));
+		int expectedWidth = (int) (width * rect.scale);
+		int expectedHeight = (int) (height * rect.scale);
+		expectedRect.set((int) (x - expectedWidth * overlay.tryFlip(overlay.getAnchorX())), (int) (y - expectedHeight * overlay.getAnchorY()), expectedWidth, expectedHeight);
 
 		if (PreviewOptionsScreen.isAdjustingPosition()) {
 			return;
@@ -290,11 +292,15 @@ public class BoxElement extends Element implements IBoxElement {
 			return source;
 		}
 		float diff = target - source;
-		if (delta < 1) {
-			diff *= delta;
-		}
-		if (Math.abs(diff) < 1) {
+		if (delta == 0) {
 			diff = diff > 0 ? 1 : -1;
+		} else {
+			if (delta < 1) {
+				diff *= delta;
+			}
+			if (Math.abs(diff) < 1) {
+				diff = diff > 0 ? 1 : -1;
+			}
 		}
 		return (int) (source + diff);
 	}

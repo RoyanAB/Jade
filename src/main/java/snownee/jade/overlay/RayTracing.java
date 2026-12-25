@@ -91,7 +91,7 @@ public class RayTracing {
 		}
 
 		float reach = (mc.interactionManager == null ? 5 : mc.interactionManager.getReach()) + Jade.CONFIG.get().getGeneral().getReachDistance();
-		target = rayTrace(viewpoint, reach, mc.getTickDelta());
+		target = rayTrace(viewpoint, reach, mc.getPartialTick());
 	}
 
 	public HitResult getTarget() {

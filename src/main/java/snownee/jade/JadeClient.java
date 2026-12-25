@@ -163,7 +163,7 @@ public final class JadeClient {
 			if (progress + perTick >= 1) {
 				progressAlpha = savedProgress = 1;
 			} else {
-				savedProgress = MathHelper.clamp(progress + mc.getTickDelta() * perTick, 0, 1);
+				savedProgress = MathHelper.clamp(progress + mc.getPartialTick() * perTick, 0, 1);
 			}
 		} else {
 			progressAlpha = Math.max(progressAlpha, 0);
